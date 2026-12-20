@@ -43,14 +43,17 @@ version = "0.5.2"
 [package.build]
 backend = { name = "pixi-build-mojo", version = ">=0.2.6,<0.3" }
 
+# pixi-build-mojo 0.2.10 compiles with the host environment's `mojo`, which only
+# finds packages installed next to it, so emberserde has to be here as well.
 [package.host-dependencies]
 mojo-compiler = ">=1.3.0,<1.4.0"
+emberserde = { git = "https://github.com/thatstoasty/EmberSerde.git", branch = "1.3.0" }
 
 # The library imports emberserde throughout (`__init__`, `value`, `object`,
 # `array`, `lazy`, `schema`, `traits`, `_serde/`), so `mojo precompile`
 # needs its `.mojoc` next to the compiler (build env) and consumers need it
 # at run time -- the workspace [dependencies] entry above only covers dev
-# tasks. Keep all three in sync, `rev` included.
+# tasks. Keep all four in sync, `rev` included.
 [package.build-dependencies]
 mojo-compiler = ">=1.3.0,<1.4.0"
 emberserde = { git = "https://github.com/thatstoasty/EmberSerde.git", branch = "1.3.0" }
