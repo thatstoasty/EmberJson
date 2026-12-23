@@ -38,10 +38,10 @@ emberserde = { git = "https://github.com/bgreni/EmberSerde.git", tag = "0.2.1" }
 
 [package]
 name = "emberjson"
-version = "0.5.2"
+version = "0.5.3"
 
 [package.build]
-backend = { name = "pixi-build-mojo", version = ">=0.2.10,<0.3" }
+backend = { name = "pixi-build-mojo", version = ">=0.2.10.20261221", channels = ["https://prefix.dev/pixi-build-backends", "conda-forge"] }
 
 # pixi-build-mojo 0.2.10 compiles with the host environment's `mojo`, which only
 # finds packages installed next to it, so emberserde has to be here as well.
